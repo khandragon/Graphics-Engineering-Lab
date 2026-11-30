@@ -66,3 +66,28 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# CMake User Presets & Custom Output
+out/
+CMakeUserPresets.json
+
+# IDE Folders
+.vs/
+.vscode/
+.idea/
+*.user
+
+# Conan Package Manager
+conan/
+
+# Compiled Shader Binaries
+*.spv
+*.cso
+*.dxil
+*.air
+*.metallib
+
+# Graphics Debugger Captures (RenderDoc / PIX / NSight)
+*.rdc
+*.wpix
+*.qdrep
