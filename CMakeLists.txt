@@ -21,6 +21,7 @@ target_compile_definitions(GraphicsLab PRIVATE
     _UNICODE
     WIN32_LEAN_AND_MEAN
     NOMINMAX
+    $<$<CONFIG:Debug>:_DEBUG>
 )
 
 # Strict MSVC warnings + multi-processor compilation
@@ -39,6 +40,8 @@ target_link_libraries(GraphicsLab PRIVATE
 
 # Copy HLSL shaders and assets next to the executable on every build
 add_custom_command(TARGET GraphicsLab POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_SOURCE_DIR}/shaders"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_SOURCE_DIR}/assets"
     COMMAND ${CMAKE_COMMAND} -E copy_directory
     "${CMAKE_SOURCE_DIR}/shaders"
     "$<TARGET_FILE_DIR:GraphicsLab>/shaders"

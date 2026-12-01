@@ -1,0 +1,9 @@
+{
+  "cmake.useCMakePresets": "always",
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  "cmake.configureOnOpen": true,
+  "files.associations": {
+    "*.hlsl": "hlsl",
+    "*.hlsli": "hlsl"
+  }
+}
