@@ -11,8 +11,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Force Win32 GUI subsystem so you use WinMain (or keep console for debug logs)
-add_executable(GraphicsLab
+add_executable(GraphicsLab WIN32
     src/main.cpp
+    src/Diagnostics.cpp
 )
 
 # Core Windows & DirectX 12 definitions
@@ -36,6 +37,7 @@ target_link_libraries(GraphicsLab PRIVATE
     d3d12.lib
     dxgi.lib
     dxguid.lib
+    user32.lib
 )
 
 # Copy HLSL shaders and assets next to the executable on every build

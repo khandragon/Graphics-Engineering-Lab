@@ -20,7 +20,8 @@
         "strategy": "external"
       },
       "cacheVariables": {
-        "CMAKE_CXX_COMPILER": "cl.exe"
+        "CMAKE_CXX_COMPILER": "cl.exe",
+        "CMAKE_LINKER": "link.exe"
       },
       "condition": {
         "type": "equals",
