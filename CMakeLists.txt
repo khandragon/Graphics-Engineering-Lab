@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.23)
+cmake_minimum_required(VERSION 3.25)
 
 project(GraphicsEngineeringLab
     VERSION 0.1.0
@@ -6,78 +6,71 @@ project(GraphicsEngineeringLab
     LANGUAGES CXX
 )
 
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
-
-# Reusable math library for vector/matrix operations
+# 1. Reusable Math Library Target
 add_library(MathLib STATIC
     src/math/Vec3.cpp
 )
 
-# PUBLIC ensures any target linking MathLib automatically gets this include path
+target_compile_features(MathLib PUBLIC cxx_std_20)
+set_target_properties(MathLib PROPERTIES CXX_EXTENSIONS OFF)
+
 target_include_directories(MathLib PUBLIC
     "${CMAKE_SOURCE_DIR}/src"
 )
 
-# Force Win32 GUI subsystem so you use WinMain (or keep console for debug logs)
+target_compile_options(MathLib PRIVATE
+    /W4
+    /permissive-
+    /Zc:__cplusplus
+)
+
+# 2. Main Win32 GUI Application Target
 add_executable(GraphicsLab WIN32
     src/main.cpp
     src/Diagnostics.cpp
 )
 
-# Core Windows & DirectX 12 definitions
+set_target_properties(GraphicsLab PROPERTIES CXX_EXTENSIONS OFF)
+
 target_compile_definitions(GraphicsLab PRIVATE
     UNICODE
     _UNICODE
     WIN32_LEAN_AND_MEAN
     NOMINMAX
     $<$<CONFIG:Debug>:_DEBUG>
+    APP_BUILD_CONFIG=L"$<CONFIG>"
 )
 
-# Strict MSVC warnings + multi-processor compilation
 target_compile_options(GraphicsLab PRIVATE
     /W4
     /permissive-
-    /MP
+    /Zc:__cplusplus
 )
 
-# Link native Windows SDK DirectX 12 libraries
 target_link_libraries(GraphicsLab PRIVATE
-    d3d12.lib
-    dxgi.lib
-    dxguid.lib
+    MathLib
     user32.lib
 )
 
-# Copy HLSL shaders and assets next to the executable on every build
-add_custom_command(TARGET GraphicsLab POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_SOURCE_DIR}/shaders"
-    COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_SOURCE_DIR}/assets"
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    "${CMAKE_SOURCE_DIR}/shaders"
-    "$<TARGET_FILE_DIR:GraphicsLab>/shaders"
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    "${CMAKE_SOURCE_DIR}/assets"
-    "$<TARGET_FILE_DIR:GraphicsLab>/assets"
-    COMMENT "Copying HLSL shaders and assets to executable folder..."
-)
 
-# Unit tests for the Math library
+# 3. Console Unit Test Target
 add_executable(MathTests
     tests/MathTests.cpp
 )
 
+set_target_properties(MathTests PROPERTIES CXX_EXTENSIONS OFF)
+
+# BUILD-004 & BUILD-006: Add /Zc:__cplusplus and remove /MP
 target_compile_options(MathTests PRIVATE
     /W4
     /permissive-
-    /MP
+    /Zc:__cplusplus
 )
 
 target_link_libraries(MathTests PRIVATE
     MathLib
 )
 
-# Optional: Enable CTest for your tests/ directory
+# Enable CTest and register MathTests
 enable_testing()
 add_test(NAME Vec3Tests COMMAND MathTests)

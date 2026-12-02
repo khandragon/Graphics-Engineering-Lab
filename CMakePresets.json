@@ -2,7 +2,7 @@
   "version": 6,
   "cmakeMinimumRequired": {
     "major": 3,
-    "minor": 23,
+    "minor": 25,
     "patch": 0
   },
   "configurePresets": [
@@ -31,7 +31,7 @@
     },
     {
       "name": "debug",
-      "displayName": "Windows x64 Debug (DX12 Debug Layer)",
+      "displayName": "Windows x64 Debug",
       "inherits": "win-x64-base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
@@ -39,7 +39,7 @@
     },
     {
       "name": "release",
-      "displayName": "Windows x64 Release (PIX / GPU Profiling)",
+      "displayName": "Windows x64 Release",
       "inherits": "win-x64-base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release"
