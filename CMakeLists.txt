@@ -10,6 +10,16 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Reusable math library for vector/matrix operations
+add_library(MathLib STATIC
+    src/math/Vec3.cpp
+)
+
+# PUBLIC ensures any target linking MathLib automatically gets this include path
+target_include_directories(MathLib PUBLIC
+    "${CMAKE_SOURCE_DIR}/src"
+)
+
 # Force Win32 GUI subsystem so you use WinMain (or keep console for debug logs)
 add_executable(GraphicsLab WIN32
     src/main.cpp
@@ -53,5 +63,21 @@ add_custom_command(TARGET GraphicsLab POST_BUILD
     COMMENT "Copying HLSL shaders and assets to executable folder..."
 )
 
+# Unit tests for the Math library
+add_executable(MathTests
+    tests/MathTests.cpp
+)
+
+target_compile_options(MathTests PRIVATE
+    /W4
+    /permissive-
+    /MP
+)
+
+target_link_libraries(MathTests PRIVATE
+    MathLib
+)
+
 # Optional: Enable CTest for your tests/ directory
 enable_testing()
+add_test(NAME Vec3Tests COMMAND MathTests)
